@@ -206,7 +206,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
 /* ---------- Gửi kết quả ---------- */
 function report(a,score,total){
  attempts[a]=(attempts[a]||0)+1;store.set('attempts',attempts);
- const o={key:CFG.key,lop:'Lớp 6',name:studentName||'(chưa nhập tên)',unit:U.n,activity:'Unit '+U.n+' – '+LBL(a),score:score,total:total,attempt:attempts[a],text:'Ôn luyện Unit '+U.n,time:new Date().toISOString()};
+ const o={key:CFG.key,lop:'Lớp 6',name:studentName||'(chưa nhập tên)',unit:U.n,activity:((ACTS.find(x=>x[0]===a)||[0,0,1])[2]===2?'Ngữ pháp':'Từ vựng')+' Unit '+U.n+' – '+LBL(a),score:score,total:total,attempt:attempts[a],text:'Ôn luyện Unit '+U.n,time:new Date().toISOString()};
  try{fetch(CFG.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),keepalive:true}).catch(()=>{})}catch(e){}}
 /* Kết thúc một bài: đạt ≥80% (đúng ngay lần đầu) mới được mở bài sau */
 function finish(a,score,total,msg,needPass){
